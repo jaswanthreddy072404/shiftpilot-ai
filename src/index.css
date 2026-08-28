@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply antialiased;
+}
+
+body {
+  @apply bg-dark-950 text-white;
+  background: linear-gradient(135deg, #030712 0%, #0a0e27 100%);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@layer components {
+  .glass {
+    @apply bg-dark-900/40 backdrop-blur-md border border-dark-700/50 rounded-xl;
+  }
+
+  .glass-sm {
+    @apply bg-dark-900/60 backdrop-blur-md border border-dark-700/30 rounded-lg;
+  }
+
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-primary text-dark-950 hover:bg-cyan-400 shadow-lg hover:shadow-glow;
+  }
+
+  .btn-secondary {
+    @apply btn bg-dark-700 text-white hover:bg-dark-600 border border-dark-600;
+  }
+
+  .kpi-card {
+    @apply glass p-6 hover:bg-dark-800/50 transition-colors;
+  }
+
+  .status-healthy {
+    @apply text-brand-success bg-brand-success/10;
+  }
+
+  .status-warning {
+    @apply text-brand-warning bg-brand-warning/10;
+  }
+
+  .status-critical {
+    @apply text-brand-danger bg-brand-danger/10;
+  }
+}
